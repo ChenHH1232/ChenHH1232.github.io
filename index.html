@@ -54,15 +54,19 @@ header{height:68px}nav{gap:17px;font-size:14px}#language{padding-left:14px}.bran
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 
 .work{border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s}
-.work:hover{transform:translateY(-3px);border-color:var(--ink);color:var(--ink)}
+a.work:hover{transform:translateY(-3px);border-color:var(--ink);color:var(--ink)}
 .screen{display:block;width:100%;height:clamp(140px,14vw,194px);background-color:#142d30;background-image:radial-gradient(#ffffff24 .8px, transparent 1px);background-size:14px 14px}
 .work:nth-child(2) .screen{background-color:#252531}
 .work .row{margin:20px 24px 6px}
 .work h3{font-size:21px;margin:0 24px 8px}
 .work p{margin:0 24px 22px;font-size:15px}
 .watch{margin:auto 24px 20px;font-size:14px;font-weight:bold;color:#246258}
-.work:hover .watch{color:#b43915}
+a.work:hover .watch{color:#b43915}
 @media(max-width:440px){nav{gap:12px}#language{padding-left:9px}.work h3{font-size:19px}}
+#projects .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.research .screen{background-color:#392b28}
+.research .watch{color:var(--muted);font:12px Consolas,monospace;letter-spacing:1px}
+@media(min-width:687px) and (max-width:1043px){.research{grid-column:1/-1}}
 </style>
 <header id="top">
 <a class="brand" href="#top"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="3.2"><path d="M2 28 13 8l11 20H2Zm16-11 6-10 10 21H23"/><circle cx="29" cy="6" r="4" fill="#df5224" stroke="none"/></svg>Upma</a>
@@ -75,7 +79,7 @@ header{height:68px}nav{gap:17px;font-size:14px}#language{padding-left:14px}.bran
 <a class="cta" href="#projects"><span data-en="Explore projects">查看项目</span> ↓</a></div>
 <figure><canvas width="1300" height="780" role="img" aria-label="Mathematical landscape"></canvas><figcaption><span id="label" aria-live="polite">FIG. 01　/　GAUSSIAN RIDGES</span><button id="next" title="切换曲面 / Next surface">↻</button></figcaption></figure>
 </section>
-<section id="projects"><h2><span data-en="Selected work">过往作品</span><small>2022 — 2024</small></h2>
+<section id="projects"><h2><span data-en="Selected work">过往作品</span><small>2022 — 2026</small></h2>
 <div class="grid">
 <a class="work" href="https://www.bilibili.com/video/BV1ng411Z7vf/" target="_blank" rel="noopener noreferrer">
 <svg class="screen" viewBox="0 0 360 170" aria-hidden="true">
@@ -94,6 +98,16 @@ header{height:68px}nav{gap:17px;font-size:14px}#language{padding-left:14px}.bran
 <h3 data-en="Bad Apple!! in Oxygen Not Included">《缺氧》Bad Apple!!</h3>
 <p data-en="An in-game pixel display plays the first half of Bad Apple!! on a standard-sized map. The original runs alongside it for a direct comparison.">在原版大小的地图里搭出一块黑白像素屏，播放《Bad Apple!!》的前半段。左边是游戏画面，右边是原片，可以对照看每个动作。</p>
 <span class="watch" data-en="Watch on Bilibili ↗">在哔哩哔哩观看 ↗</span></a>
+<article class="work research">
+<svg class="screen" viewBox="0 0 360 170" aria-hidden="true">
+<g fill="none" stroke="#b27b59"><path d="M0 46H45L71 72H92M0 65H38L66 93H92M0 132H44L64 112H92M268 72H289L315 46H360M268 93H294L322 65H360M268 112H296L316 132H360"/>
+<rect x="92" y="24" width="176" height="122" rx="4" fill="#241d1a"/></g>
+<path fill="#ffbf82" d="M105 37h12v12h-12zM161 37h12v12h-12zM189 37h12v12h-12zM203 37h12v12h-12zM217 37h12v12h-12zM231 37h12v12h-12zM245 37h12v12h-12zM105 51h12v12h-12zM161 51h12v12h-12zM189 51h12v12h-12zM105 65h12v12h-12zM161 65h12v12h-12zM189 65h12v12h-12zM105 79h12v12h-12zM161 79h12v12h-12zM189 79h12v12h-12zM203 79h12v12h-12zM217 79h12v12h-12zM231 79h12v12h-12zM105 93h12v12h-12zM161 93h12v12h-12zM245 93h12v12h-12zM119 107h12v12h-12zM147 107h12v12h-12zM245 107h12v12h-12zM133 121h12v12h-12zM189 121h12v12h-12zM203 121h12v12h-12zM217 121h12v12h-12zM231 121h12v12h-12z"/></svg>
+<div class="row"><small>2026.07　/　QUANT</small><small>03</small></div>
+<h3 data-en="V5 · Dividend Strategy Research">V5 · 红利增强策略研究</h3>
+<p data-en="Can a bank stock selection model work in other sectors? V5 tests value and low-volatility signals across banks, highways, ports and rail, and utilities, using only information available at each rebalance.">银行股的多因子选股方法能用在其他行业吗？V5 只用调仓时已披露的数据，在银行、高速公路、港口与铁路、电力与公用事业四组股票中回测价值和低波动因子。</p>
+<small class="watch" data-en="HISTORICAL BACKTEST · 2021–2026">历史回测 · 2021–2026</small>
+</article>
 </div></section>
 <section id="plans"><h2><span data-en="Planned projects">项目计划</span></h2>
 <div class="grid">
