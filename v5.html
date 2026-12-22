@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V5 · *ST__HH | Upma</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;width:min(1150px,92%);background:#faf9f3;color:#192e30;font:15px/1.65 Arial,"Microsoft YaHei",sans-serif;padding-bottom:45px}
+a{color:#176c61;text-underline-offset:4px}button,input,select{font:inherit;color:inherit;background:transparent;border:1px solid #bac6bd;border-radius:6px;padding:6px 12px;max-width:100%}button,select{cursor:pointer}button:hover{border-color:#176c61}
+header,.flex,.legend{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{padding:20px 0;border-bottom:1px solid #cbd2ca;justify-content:space-between}header a{text-decoration:none;font: bold 22px Georgia}
+small,.meta{font:13px/1.65 Consolas,monospace;letter-spacing:.4px;color:#556766}.meta{margin-top:36px;color:#a13e1a;font-weight:bold}
+h1{font-size:clamp(28px,4vw,50px);line-height:1.25;letter-spacing:-.04em;margin:10px 0}h2{font-size:23px;margin:32px 0 12px}p{margin:6px 0 14px;color:#475e5b}
+.box,.panel{background:#fffef9;border:1px solid #d5d9d1;border-radius:12px;overflow:hidden}.panel{padding:20px;margin-top:16px}
+.scroll{overflow:auto}table{border-collapse:collapse;white-space:nowrap;width:100%;font-variant-numeric:tabular-nums}td,th{padding:11px 15px;border-bottom:1px solid #e1e5df;text-align:right}tr:last-child td{border:0}th{font-size:13px;background:#eef1eb}td:first-child,th:first-child{text-align:left;position:sticky;left:0;background:#fffef9}th:first-child{background:#eef1eb}
+tr:hover td{background:#f1f4ed}i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.pos{color:#a8391b}.neg{color:#147058}.legend{gap:9px;margin:12px 0}button[aria-pressed=true]{background:#192e30;color:white}button.off{text-decoration:line-through;opacity:.6}
+#plot{width:100%;display:block;touch-action:pan-y}#read{font-variant-numeric:tabular-nums;display:flex;gap:7px 20px;flex-wrap:wrap;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.cards article{padding:18px;border-top:3px solid var(--c);background:#f0f1ea}.cards p{margin-bottom:0}
+#total{padding:14px 0}#total b{font-size:18px;margin-right:14px}#stocks{max-height:590px}#stocks th{position:sticky;top:0;z-index:1}#stocks th:first-child{z-index:2}#stocks small{display:block}#stocks td{padding-block:7px}
+summary{cursor:pointer;font-weight:bold}details{margin:25px 0;border-top:1px solid #cbd2ca;padding-top:18px}
+@media(max-width:780px){.cards{grid-template-columns:1fr}.panel{padding:12px}td,th{padding:10px;font-size:13px}.legend button{font-size:13px;padding:5px 8px}.meta{margin-top:22px}input{width:100%}#total b{font-size:15px}#read{font-size:12px}header{padding:14px 0}}
+</style>
+<header><a href="./index.html#projects">← Upma</a><small>*ST__HH</small><button id="lang">EN</button></header>
+<main id="main"></main>
+<script>
+const data={"dates":["2026-08-31","2026-09-01","2026-09-02","2026-09-03","2026-09-04","2026-09-07","2026-09-08","2026-09-09","2026-09-10","2026-09-11","2026-09-14","2026-09-15","2026-09-16","2026-09-17","2026-09-18","2026-09-21","2026-09-22","2026-09-23","2026-09-24","2026-09-28","2026-09-29","2026-09-30","2026-10-08","2026-10-09","2026-10-12","2026-10-13","2026-10-14","2026-10-15","2026-10-16","2026-10-19","2026-10-20","2026-10-21","2026-10-22","2026-10-23","2026-10-26","2026-10-27","2026-10-28","2026-10-29","2026-10-30","2026-11-02","2026-11-03","2026-11-04","2026-11-05","2026-11-06","2026-11-09","2026-11-10","2026-11-11","2026-11-12","2026-11-13","2026-11-16","2026-11-17","2026-11-18","2026-11-19","2026-11-20","2026-11-23","2026-11-24","2026-11-25","2026-11-26","2026-11-27","2026-11-30","2026-12-01","2026-12-02","2026-12-03","2026-12-04","2026-12-07","2026-12-08","2026-12-09","2026-12-10","2026-12-11","2026-12-14","2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-21"],"series":[[2000000,2027798.12,2025856.12,2025318.12,2028099.12,2018109.12,2030723.12,2041511.12,2047220.12,2026090.12,2034065.12,2019620.12,2017045.12,2007626.12,2001563.12,2004262.12,1995936.12,1989788.12,1995656.32,1994261.32,1998651.32,2020713.12,2048288.12,2050676.02,2064056.32,2056693.02,2077617.82,2039194.92,2051595.72,2061814.78,2043405.98,2026962.88,2005207.38,1992486.08,2019581.48,2019475.14,2022575.94,2034605.14,2044562.94,2062448.67,2073508.46,2067586.82,2053498.22,2072134.52,2084931.82,2078407.52,2070234.22,2068929.22,2081297.12,2109773.12,2110645.92,2116319.32,2095183.72,2084111.52,2072440.72,2056865.92,2039967.32,2055049.32,2070158.72,2046714.72,2056472.32,2053341.52,2045559.12,2037977.92,2051181.52,2057512.72,2043449.92,2042946.92,2049755.92,2072172.92,2083523.32,2058960.32,2046747.32,2061141.32,2052259.32],[2000000,2029426.67,2026167.67,2026449.67,2029510.67,2018345.67,2029160.67,2038691.67,2045639.67,2026481.67,2034806.67,2022476.67,2019332.67,2007128.47,2002462.47,2004246.47,1994133.47,1987855.47,1994019.67,1992181.67,1994871.67,2016989.47,2045128.47,2046510.37,2059156.67,2050730.37,2072691.17,2034099.27,2047483.07,2059541.83,2039424.03,2022886.93,2000506.43,1986926.13,2014161.53,2014587.19,2022321.99,2036413.19,2046016.99,2059635.11,2070210.11,2063106.88,2047812.28,2067930.58,2081110.88,2074816.58,2066318.28,2066317.28,2081135.18,2110912.18,2113558.98,2120629.18,2100283.88,2093018.28,2078597.38,2065054.48,2047561.38,2063635.38,2075099.08,2051830.58,2063174.38,2060644.48,2053051.78,2049566.18,2062681.98,2067624.58,2053455.68,2051354.18,2055802.68,2077441.68,2089290.88,2065576.88,2054376.88,2070801.88,2058797.88],[2000000,2028892.03,2025786.03,2026607.03,2029469.03,2018593.03,2030906.03,2041379.03,2047275.03,2026600.03,2035069.03,2021531.03,2018130.03,2007246.63,2001907.63,2004140.63,1994632.63,1987975.63,1993886.03,1992002.03,1995163.03,2017687.03,2045577.03,2047172.03,2059757.03,2051780.03,2073410.03,2033709.23,2047262.03,2059011.02,2039316.22,2023030.12,2000874.62,1987035.32,2014221.72,2013666.38,2019655.18,2033298.38,2044807.18,2060847.0,2071571.15,2065715.94,2050824.34,2069948.64,2082614.94,2076037.64,2067427.34,2066249.34,2080073.44,2109993.44,2112393.24,2118630.44,2098457.14,2088960.54,2075861.64,2061236.74,2044159.04,2060378.04,2073791.74,2050664.24,2060713.04,2057648.14,2049714.44,2044260.84,2057643.44,2063259.64,2049859.84,2048182.84,2053757.84,2075742.84,2087614.24,2063520.24,2051714.24,2067246.24,2056246.24],[4625.09,4611.44,4547.96,4552.58,4548.05,4575.02,4558.74,4572.6,4548.39,4510.16,4480.08,4450.04,4480.27,4460.16,4507.39,4539.57,4544.59,4517.28,4439.14,4340.76,4345.21,4357.62,4310.28,4317.25,4287.98,4275.68,4217.68,4166.01,4170.61,4174.53,4152.11,4111.93,4036.3,4105.33,4103.54,4049.55,4083.87,4041.84,3985.5,4016.92,4008.87,4101.34,4113.41,4054.28,4056.11,4059.11,4075.71,4043.93,4016.29,3979.8,3976.46,3983.77,3984.84,3954.57,3958.29,3963.82,3898.24,3900.55,4063.06,4114.32,4082.27,4076.09,4059.93,4005.79,3994.11,4013.84,3995.85,4016.95,3989.75,3998.25,3991.33,3995.2,3992.54,3990.7,3987.46]],"hold":[[["000027","深圳能源",11700,6.16,72171.8714],["000421","南京公用",14600,5.03,82934.3012],["000429","粤高速A",5400,13.89,71725.1152],["000543","皖能电力",10000,7.47,72522.315],["000755","山西高速",14700,4.73,71169.3444],["000828","东莞控股",7200,9.9,73208.0519],["000883","湖北能源",17200,4.58,76426.2742],["002807","江阴银行",16800,4.28,68732.6136],["511880","银华日利",200,101.067,20192.6],["600011","华能国际",9900,7.42,72489.7404],["600017","日照港",26600,2.62,76113.4389],["600020","中原高速",17100,4.02,67052.1096],["600027","华电国际",14100,4.99,65161.5426],["600033","福建高速",20100,3.6,70974.2859],["600035","楚天高速",19400,3.68,71025.3012],["600036","招商银行",1700,42.52,68190.451],["600377","宁沪高速",5300,13.84,66632.26724210527],["600717","天津港",16800,4.56,72437.3345],["600795","国电电力",13700,5.23,71398.4131],["600908","无锡银行",12200,5.72,72611.777],["601006","大秦铁路",15000,4.7,71581.3219],["601128","常熟银行",11600,6.16,71954.204],["601169","北京银行",12400,6.06,72561.762],["601228","广州港",23300,3.15,72484.7389],["601326","秦港股份",19300,3.48,71817.5388],["601333","广深铁路",23600,3.15,72248.3894],["601880","辽港股份",48700,1.42,71129.2868],["601997","贵阳银行",12600,5.86,72345.6972],["603323","苏农银行",16500,4.44,72621.78]],[["000027","深圳能源",8200,6.16,50535.3824],["000421","南京公用",10200,5.03,57921.841],["000429","粤高速A",7500,13.89,99629.88],["000543","皖能电力",14000,7.47,101528.7975],["000755","山西高速",10600,4.73,51319.3912],["000828","东莞控股",5100,9.9,51844.6448],["000883","湖北能源",24000,4.58,106666.8374],["002807","江阴银行",23500,4.28,96143.8345],["511880","银华日利",100,101.067,10092.8],["600011","华能国际",6900,7.42,50523.1524],["600017","日照港",18600,2.62,53226.9814],["600020","中原高速",12000,4.02,47054.112],["600027","华电国际",9900,4.99,45751.7214],["600033","福建高速",27800,3.6,98163.4402],["600035","楚天高速",13500,3.68,49424.823],["600036","招商银行",2400,42.52,96268.872],["600377","宁沪高速",7300,13.84,95641.3095],["600717","天津港",23500,4.56,101435.4215],["600795","国电电力",19100,5.23,99540.8533],["600908","无锡银行",8500,5.72,50590.1725],["601006","大秦铁路",10500,4.7,50109.8824],["601128","常熟银行",8100,6.16,50243.88],["601169","北京银行",17400,6.06,101820.537],["601228","广州港",16300,3.15,50708.2079],["601326","秦港股份",27000,3.48,100470.132],["601333","广深铁路",33100,3.15,101330.9268],["601880","辽港股份",34600,1.42,50531.1548],["601997","贵阳银行",8800,5.86,50527.1536],["603323","苏农银行",11500,4.44,50615.18]],[["000027","深圳能源",12300,6.16,75880.9838],["000421","南京公用",10200,5.03,57921.841],["000429","粤高速A",6300,13.89,83680.7008],["000543","皖能电力",15200,7.47,110204.7975],["000755","山西高速",10600,4.73,51319.3912],["000828","东莞控股",6800,9.9,68777.322],["000883","湖北能源",20000,4.58,88893.8868],["002807","江阴银行",19600,4.28,80188.0492],["511880","银华日利",200,101.067,20197.8],["600011","华能国际",6900,7.42,50523.1524],["600017","日照港",18600,2.62,53226.9814],["600020","中原高速",16000,4.02,62738.816],["600027","华电国际",9900,4.99,45751.7214],["600033","福建高速",27400,3.6,97453.8865],["600035","楚天高速",13500,3.68,49424.823],["600036","招商银行",2000,42.52,80224.06],["600377","宁沪高速",6100,13.84,79148.3631],["600717","天津港",23500,4.56,101396.4098],["600795","国电电力",15900,5.23,82863.8517],["600908","无锡银行",11300,5.72,67255.1705],["601006","大秦铁路",14000,4.7,66809.8909],["601128","常熟银行",10900,6.16,67600.274],["601169","北京银行",14500,6.06,84850.4475],["601228","广州港",16300,3.15,50708.2079],["601326","秦港股份",22500,3.48,83725.11],["601333","广深铁路",27500,3.15,84187.8778],["601880","辽港股份",46200,1.42,67472.2356],["601997","贵阳银行",8800,5.86,50527.1536],["603323","苏农银行",15400,4.44,67780.328]]],"cash":[7407.92,14886.18,5941.84],"div":[9946.71,9873.63,10313.45]}
+const $=id=>document.getElementById(id)
+let en=false
+try{en=localStorage.getItem('upmaLang')==='en'}catch{}
+const t=(cn,us)=>en?us:cn
+const colors=['#147968','#ca501c','#7755a8','#505d6b']
+const dot=i=>'<i style="background:'+colors[i]+'"></i>'
+const num=(v,d=2)=>v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})
+const signed=v=>(v>0?'+':'')+num(v)
+const pct=v=>signed(v)+'%'
+const sign=v=>'<span class="'+(v>=0?'pos':'neg')+'">'+signed(v)+'</span>'
+const last=a=>a[a.length-1],N=data.dates.length-1
+const ret=data.series.map(s=>s.map(v=>100*(v/s[0]-1)))
+const dd=data.series.map(s=>s.map((v,j)=>100*(v/Math.max(...s.slice(0,j+1))-1)))
+const tab=(head,rows)=>'<table><thead><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+let names,mode=0,chosen=1,at=N,visible=[true,true,true,true],query='',sort=0
+function render(){
+document.documentElement.lang=en?'en':'zh-CN'
+$('lang').textContent=en?'中文':'EN'
+names=en?['Value','Momentum 70/30','Momentum + reversion','CSI 300']:['价值基准','动量 70/30','动量均值组合','沪深 300']
+const desc=en?['The core portfolio selects dividend stocks across banks, highways, ports and rail, and utilities using valuation, financial quality and low volatility.','Keep sector weights fixed. Allocate 70% to core weights and split 30% among stronger momentum stocks within each sector.','Keep 70% in core weights, 20% in momentum and 10% in a quality-value mean reversion basket. The experiment tests whether a pullback signal complements momentum.']:['从银行、高速公路、港口与铁路、电力与公用事业四组股票中，结合估值、财务质量与低波动指标，构建红利组合。','保持各行业总权重不变。行业内 70% 按基准权重分配，另外 30% 平分给动量较强的股票，观察顺势加权的效果。','行业内保留 70% 基准权重，20% 分给动量组，10% 分给质量价值均值回归组，测试回调信号能否补充动量。']
+$('main').innerHTML=`
+<div class="meta">V5　/　${t('历史模拟 · 本期仅截至 2026 年 12 月 21 日收盘','HISTORICAL SIMULATION · THROUGH 21 DEC 2026 CLOSE ONLY')}</div>
+<h1>${t('红利增强策略 · 本期模拟','Dividend strategies · Simulation')}</h1>
+<p>2026.09.01 — 2026.12.21　/　${t('74 个交易日 · 每组初始资金 200 万元 · 非实盘','74 sessions · CNY 2 million per strategy · No live trades')}</p>
+<p>${t('本期动量 70/30 收益最高，价值基准最大回撤最小。三组收益首尾相差仅 0.33 个百分点，短期排名不足以判断长期优劣。','Momentum 70/30 led on return. Value had the smallest drawdown. Just 0.33 percentage points separated the three returns over this short window.')}</p>
+<div class="box scroll">${tab(en?['Portfolio','Return','Max drawdown','Annualized¹','vs CSI 300 (pp)','End value (CNY)']:['组合','累计收益','最大回撤','折算年化¹','超额（百分点）','期末资产（元）'],ret.map((s,i)=>[dot(i)+names[i],sign(last(s))+'%',num(Math.min(...dd[i]))+'%',pct(100*((1+last(s)/100)**(252/N)-1)),i===3?'—':signed(last(s)-last(ret[3])),i===3?'—':num(last(data.series[i]))]))}</div>
+<p><small>${t('¹ 按 252 个交易日复利折算，年化 = (1 + 本期收益率)^(252/74) − 1。仅为短期样本外推，不预测未来收益。','¹ Annualized as (1 + period return)^(252/74) − 1. A short-window extrapolation, not a forecast.')}</small></p>
+<div class="panel"><div class="flex" id="modes"></div><div id="legend" class="legend"></div>
+<svg id="plot" tabindex="0" role="img" aria-label="${t('收益或回撤曲线，左右方向键切换日期','Performance. Use arrow keys to change dates.')}"></svg>
+<div id="read" aria-live="polite"></div></div>
+<p><small>${t('相对价值基准显示累计收益差（pp 为百分点）。点选图例可隐藏曲线，滑动或用左右键逐日查看。沪深 300 为价格指数，不含分红，策略含按八折计入的现金分红。','“vs Value” shows cumulative spreads in percentage points. Toggle series with the legend. Drag or use arrow keys for daily values. CSI 300 excludes dividends. Strategies include 80% of cash dividends.')}</small></p>
+<h2>${t('三种配权方法','Allocation rules')}</h2>
+<div class="cards">${desc.map((d,i)=>`<article style="--c:${colors[i]}"><b>${names[i]}</b><p>${d}</p></article>`).join('')}</div>
+<h2>${t('期末模拟持仓','Simulated positions')} · 2026.12.21</h2>
+<div id="tabs" class="legend"></div><div id="total" class="flex"></div>
+<p>${t('28 只股票，另列银华日利作为现金管理工具。浮盈按移动平均买入成本计算，含买入费用，不含分红、已实现损益和预估卖出费用。','28 stocks plus a cash ETF (511880). Open P&L uses moving average cost including purchase fees. Dividends, realized P&L and future sale fees are excluded.')}</p>
+<div class="flex"><input id="search" placeholder="${t('搜索代码或名称','Ticker or Chinese name')}"><select id="order" aria-label="Sort">${(en?['Weight ↓','Open P&L ↓','Open P&L ↑','Return ↓','Code ↑']:['权重从高到低','浮盈从高到低','浮盈从低到高','浮盈率从高到低','代码升序']).map(x=>'<option>'+x+'</option>').join('')}</select><small id="count"></small></div>
+<div id="stocks" class="box scroll" style="margin-top:12px"></div>
+<details open><summary>${t('数据来源与限制','Data and limitations')}</summary>
+<p>${t('V5 研究的后续测试，取自 V6 独立本地模拟的净值、流水和每日持仓。9 月 1 日空仓启动，11 月 2 日至 4 日完成唯一一次调仓。采用当期冻结权重，不是聚宽账户或真实账户记录。','V6 local simulation of the V5 research, using frozen weights, daily assets, trades and positions. Started in cash on Sep 1 and rebalanced once on Nov 2–4. No brokerage or JoinQuant statements.')}</p>
+<p>${t('腾讯未复权收盘价估值，通达信分时价量模拟次分钟末成交，东方财富除息数据。股票双边佣金 0.03%，每笔最低 5 元，511880 免佣。未模拟排队，未另扣印花税、过户费或基础滑点。','Tencent unadjusted closes, Tongdaxin next-minute fills and Eastmoney dividend data. Stock commissions of 0.03% each way with a CNY 5 minimum. No commission on 511880. No queue simulation, stamp duty, transfer fees or additional slippage.')}</p>
+<p>${t('以 8 月 31 日收盘为起点保留首日涨跌。沪深 300（000300）从 4,625.09 点至 3,987.46 点。超额为累计收益率之差，回撤为当日收盘资产相对截至当日历史峰值的变化。指数收盘数据来自','The Aug 31 close anchors the first session. CSI 300 (000300) moved from 4,625.09 to 3,987.46. Excess return is the percentage-point spread. Drawdown measures change from the running closing peak. Index closes from')}
+<a href="https://www.legulegu.com/stockdata/charts/180" rel="noreferrer">乐咕乐股 (08–11)</a> · <a href="https://cn.investing.com/indices/csi300-historical-data" rel="noreferrer">Investing.com (12)</a></p>
+</details><small>${t('仅供研究记录，不构成投资建议。','Research archive only. No investment advice.')}</small>`
+$('search').value=query;$('search').oninput=e=>{query=e.target.value;holdings()}
+$('order').selectedIndex=sort;$('order').onchange=e=>{sort=e.target.selectedIndex;holdings()}
+const plot=$('plot')
+plot.onpointermove=plot.onpointerdown=e=>{at=Math.max(0,Math.min(N,Math.round(N*(e.clientX-plot.getBoundingClientRect().left-48)/(plot.clientWidth-62))));draw()}
+plot.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();at=Math.max(0,Math.min(N,at+(e.key==='ArrowLeft'?-1:1)));draw()}}
+controls();holdings()
+}
+function controls(){
+$('modes').innerHTML=[t('累计收益','Return'),t('动态回撤','Drawdown'),t('相对价值基准','vs Value')].map((x,i)=>`<button aria-pressed="${mode===i}" onclick="mode=${i};visible[3]=mode!==2;visible[0]=true;controls()">${x}</button>`).join('')
+$('legend').innerHTML=names.map((n,i)=>`<button class="${visible[i]?'':'off'}" aria-pressed="${visible[i]}" onclick="toggle(${i})">${dot(i)+n}</button>`).join('')
+draw()
+}
+function toggle(i){if(visible[i]&&visible.filter(Boolean).length===1)return;visible[i]=!visible[i];controls()}
+function draw(){
+const a=mode===2?ret.map(s=>s.map((v,j)=>v-ret[0][j])):mode?dd:ret,svg=$('plot'),w=svg.clientWidth,all=a.filter((s,i)=>visible[i]).flat()
+const range=Math.max(...all)-Math.min(...all),step=range>12?5:range>6?2:range>1?1:0.25,lo=Math.floor(Math.min(...all)/step)*step,hi=Math.max(lo+step,Math.ceil(Math.max(...all)/step)*step)
+const X=j=>48+(w-62)*j/N,Y=v=>18+228*(hi-v)/(hi-lo)
+let html=''
+for(let v=lo;v<=hi;v+=step)html+=`<path d="M48 ${Y(v)}H${w-14}" stroke="${v?'#dfe4dc':'#97a69d'}"/><text x="41" y="${Y(v)+4}" text-anchor="end">${v}${mode===2?'pp':'%'}</text>`
+for(let j of [0,22,38,59,N])html+=`<text x="${X(j)}" y="270" text-anchor="${j===N?'end':'middle'}">${data.dates[j].slice(5)}</text>`
+html+=`<path stroke="#788c89" stroke-dasharray="3 4" d="M${X(at)} 15V246"/>`
+$('read').innerHTML='<b>'+data.dates[at]+'</b>'
+a.forEach((s,i)=>{if(!visible[i])return
+html+=`<polyline points="${s.map((v,j)=>X(j)+','+Y(v)).join(' ')}" fill="none" stroke="${colors[i]}" stroke-width="2" stroke-linejoin="round" stroke-dasharray="${['none','none','4 3','8 4'][i]}"/><circle cx="${X(at)}" cy="${Y(s[at])}" r="4" fill="${colors[i]}"/>`
+$('read').innerHTML+='<span>'+dot(i)+names[i]+' '+(mode===2?signed(s[at])+' pp':pct(s[at]))+'</span>'
+})
+svg.setAttribute('height',285);svg.innerHTML='<g font-size="11" fill="#536362">'+html+'</g>'
+}
+function holdings(){
+$('tabs').innerHTML=names.slice(0,3).map((n,i)=>`<button aria-pressed="${chosen===i}" onclick="chosen=${i};holdings()">${n}</button>`).join('')
+const rows=data.hold[chosen].map(([k,n,q,p,c])=>({k,n,q,p,c,v:q*p,g:q*p-c,r:100*(q*p/c-1)}))
+const equity=rows.filter(r=>r.k!=='511880').reduce((a,r)=>a+r.g,0)
+$('total').innerHTML=[t('股票浮盈','Stock P&L'),t('累计净分红','Net dividends'),t('现金余额','Cash')].map((n,i)=>n+' <b>¥'+num([equity,data.div[chosen],data.cash[chosen]][i])+'</b>').join('')
+const shown=rows.filter(r=>(r.k+r.n).toLowerCase().includes(query.trim().toLowerCase())).sort((a,b)=>[b.v-a.v,b.g-a.g,a.g-b.g,b.r-a.r,a.k.localeCompare(b.k)][sort])
+$('count').textContent=shown.length+' / '+rows.length
+$('stocks').innerHTML=shown.length?tab(en?['Security','Open P&L ¥','P&L %','Weight','Shares','Avg cost','Close','Value ¥']:['证券','浮盈（元）','浮盈率','权重','持有数量','平均成本','收盘价','市值（元）'],shown.map(r=>[r.n+'<small>'+r.k+'</small>',sign(r.g),sign(r.r)+'%',num(100*r.v/last(data.series[chosen]))+'%',num(r.q,0),num(r.c/r.q,4),num(r.p,3),num(r.v)])):t('未找到匹配证券','No matches')
+$('stocks').scrollTop=0
+}
+$('lang').onclick=()=>{en=!en;try{localStorage.setItem('upmaLang',en?'en':'zh')}catch{}render()}
+window.onresize=draw
+render()
+</script></html>
