@@ -35,7 +35,7 @@ h2{font-size:26px;letter-spacing:-.03em;margin:28px 0 22px}
 h2 small{margin-left:14px;letter-spacing:2px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:54px}
 .card{position:relative;isolation:isolate;overflow:hidden;text-align:left;padding:28px 30px 32px;border:1px solid #c1d4cc;border-radius:10px;background:#e6efe9;transition:transform .2s}
-.card+button{background:#f6eadd;border-color:#e2cdb6}
+.card+.card{background:#f6eadd;border-color:#e2cdb6}
 .card:hover{transform:translateY(-4px);border-color:currentColor}
 .card svg{position:absolute;right:-4%;bottom:0;width:41%;z-index:-1}
 .card b{display:block;font:normal 30px/1.2 Georgia;letter-spacing:-1px;margin:32px 0 8px}
@@ -70,7 +70,7 @@ a.work:hover .watch{color:#b43915}
 </style>
 <header id="top">
 <a class="brand" href="#top"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="3.2"><path d="M2 28 13 8l11 20H2Zm16-11 6-10 10 21H23"/><circle cx="29" cy="6" r="4" fill="#df5224" stroke="none"/></svg>Upma</a>
-<nav><a href="#projects" data-en="Work">作品</a><a href="#plans" data-en="Plans">计划</a><button id="language">EN</button></nav>
+<nav><a href="#projects" data-en="Work">作品</a><a href="#plans" data-en="Projects">项目</a><button id="language">EN</button></nav>
 </header>
 <main>
 <section id="intro">
@@ -109,7 +109,7 @@ a.work:hover .watch{color:#b43915}
 <p data-en="An in-game switch controls the falling pieces. A small display beside the green playfield previews the next piece.">在《缺氧》里用开关操控下落的方块。绿色方块在主屏上堆叠，右侧的小屏提前显示下一块的形状。</p>
 <span class="watch" data-en="Watch on Bilibili ↗">在哔哩哔哩观看 ↗</span></a>
 </div></section>
-<section id="plans"><h2><span data-en="Planned projects">项目计划</span></h2>
+<section id="plans"><h2><span data-en="Current projects">当前项目</span></h2>
 <div class="grid">
 <button class="card"><span class="row"><small>01 / LOGIC</small><span class="arrow">↗</span></span>
 <svg viewBox="0 0 220 160" fill="none" stroke="#387669" stroke-width="2" aria-hidden="true">
@@ -117,22 +117,21 @@ a.work:hover .watch{color:#b43915}
 <path d="M107 81h23a24 24 0 0 1 0 48h-23z" fill="#94bead"/>
 <g fill="#faf9f3"><circle cx="5" cy="130" r="4"/><circle cx="22" cy="151" r="4"/><circle cx="164" cy="20" r="4"/><circle cx="86" cy="68" r="4"/><circle cx="158" cy="150" r="4"/><circle cx="23" cy="76" r="4"/><circle cx="11" cy="102" r="4"/></g></svg>
 <b>ONI Logic Lab</b><span data-en="Logic circuits in ONI">《缺氧》数字电路实验室</span></button>
-<button class="card"><span class="row"><small>02 / FINANCE</small><span class="arrow">↗</span></span>
+<a class="card" href="./cash.html" target="_blank" rel="noopener noreferrer"><span class="row"><small>02 / FINANCE · BETA</small><span class="arrow">↗</span></span>
 <svg viewBox="0 0 220 160" stroke="#ae542d" fill="#edc09e" aria-hidden="true"><path d="M22 161v-34h20v34m11 0v-59h20v59m11 0v-44h20v44m11 0V78h20v83m11 0V56h20v105m11 0V73h20v88"/><path d="m4 114 59-36 31 12 62-62 31 13 33-25" stroke-width="2" fill="none"/><g fill="#fff6e8" stroke-width="2"><circle cx="63" cy="78" r="4"/><circle cx="94" cy="90" r="4"/><circle cx="156" cy="28" r="4"/><circle cx="187" cy="41" r="4"/></g></svg>
-<b>Cash Flow Screener</b><span data-en="Dividend research">现金流选股计算器</span></button>
+<b>Cash Flow Screener</b><span data-en="Stock screener · 2026 Q3 (中文)">股息研究室 · 2026 三季报</span></a>
 </div></section>
 </main>
 <footer>© 2026 *ST__HH<a href="#top" data-en="Back to top ↑">回到顶部 ↑</a></footer>
 <dialog aria-labelledby="project"><div class="row"><small data-en="IN PLANNING">规划中</small><button aria-label="Close / 关闭">×</button></div><h2 id="project"></h2>
 <p data-en="The first experiment will connect two switches to an AND gate in Oxygen Not Included and check all four input combinations. Next steps include automated wiring and an adder.">第一个实验是在《缺氧》里把两个开关接到一个与门，逐组切换输入并读回输出。验证四组结果后，再尝试自动布线和搭建加法器。</p>
-<p data-en="This tool will compare operating cash flow, capital spending and dividends across several years of A-share reports. The first version will separate dividend capacity from payment history and valuation.">计划把 A 股公司历年的经营现金流、资本开支和实际分红放在一起比较。首版会分别展示公司能否持续分红、过去是否愿意分红，以及当前估值。</p></dialog>
+</dialog>
 <script>
 const get = s => document.querySelector(s)
 const dialog = get('dialog')
-document.querySelectorAll('.card').forEach((card,i) => {
+document.querySelectorAll('button.card').forEach(card => {
   card.onclick = () => {
     get('#project').textContent = card.querySelector('b').textContent
-    dialog.querySelectorAll('p').forEach((p,j) => p.hidden = i !== j)
     dialog.showModal()
   }
 })
