@@ -2,8 +2,8 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Hao Chen · Upma</title>
-<meta name="description" content="Hao Chen 的个人主页。记录数学、统计、数字电路与现金流分析项目。">
+<title>*ST__HH · Upma</title>
+<meta name="description" content="*ST__HH · 数字电路实验与现金流分析工具。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='18' fill='%23e3572b'/%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box}
@@ -19,11 +19,10 @@ nav{gap:35px;font-size:15px}
 #intro{display:grid;grid-template-columns:42% 58%;align-items:center;padding:50px 0 56px}
 small,figcaption,footer{font:12px/1.5 Consolas,monospace;letter-spacing:1px}
 small{color:var(--muted)}
-.location:before{content:"";display:inline-block;width:8px;height:8px;background:var(--red);border-radius:50%;margin-right:10px}
-h1{font:normal clamp(66px,7.4vw,108px)/1.08 Georgia,"Times New Roman",serif;letter-spacing:-.065em;margin:16px 0 22px}
+.eyebrow:before{content:"";display:inline-block;width:8px;height:8px;background:var(--red);border-radius:50%;margin-right:10px}
+h1{font:normal clamp(52px,6.8vw,96px)/1.08 Georgia,"Times New Roman",serif;letter-spacing:-.065em;margin:16px 0 22px}
 em{color:var(--red);font-style:normal}
 p{color:var(--muted);margin:0 0 8px}
-.bio{max-width:390px;font-size:17px}
 .cta{display:inline-flex;align-items:center;gap:28px;padding:11px 23px;background:var(--ink);color:white;margin-top:26px;border-radius:5px;font-size:15px}
 .cta:hover{background:#ae3f1c;color:white}
 figure{margin:0}
@@ -42,37 +41,30 @@ h2 small{margin-left:14px;letter-spacing:2px}
 .card b{display:block;font:normal 30px/1.2 Georgia;letter-spacing:-1px;margin:32px 0 8px}
 .card span:last-child{font-size:14px;color:#425656}
 .arrow{font-size:23px;line-height:1}
-#about{display:grid;grid-template-columns:34% 1fr;padding:38px 0 66px}
-#about h2{margin:0}
 footer{padding:26px 0 35px;color:var(--muted)}
 dialog{color:inherit;background:var(--paper);border:none;border-radius:12px;padding:34px;width:min(90%,500px)}
 dialog::backdrop{background:#10222580}
 dialog button{font-size:26px;line-height:1.4;width:36px}
 dialog h2{margin:14px 0}
-@media(max-width:960px){.card{padding:20px}.card b{font-size:22px}.card svg{width:31%}.bio{font-size:15px}}
+@media(max-width:960px){.card{padding:20px}.card b{font-size:22px}.card svg{width:31%}}
 @media(max-width:760px){
 header{height:68px}nav{gap:17px;font-size:14px}#language{padding-left:14px}.brand{font-size:23px;gap:5px}.brand svg{width:28px}
-#intro,.grid,#about{grid-template-columns:1fr}#intro{padding:38px 0 25px;gap:15px}
-.bio{max-width:none}h1{font-size:clamp(54px,16vw,82px);margin:9px 0 16px}
-.cta{margin-top:14px;padding:8px 18px}figcaption{margin:0}
-.grid{gap:15px;margin-bottom:34px}#about{gap:20px;padding:28px 0 40px}.card svg{width:min(31%,180px)}.card b{font-size:clamp(18px,5.5vw,28px)}.card span:last-child{font-size:13px}
+#intro,.grid,.card svg{width:min(31%,180px)}.card b{font-size:clamp(18px,5.5vw,28px)}.card span:last-child{font-size:13px}
 }
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style>
 <header id="top">
 <a class="brand" href="#top"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="3.2"><path d="M2 28 13 8l11 20H2Zm16-11 6-10 10 21H23"/><circle cx="29" cy="6" r="4" fill="#df5224" stroke="none"/></svg>Upma</a>
-<nav><a href="#projects" data-en="Projects">项目</a><a href="#about" data-en="About">关于我</a><button id="language">EN</button></nav>
+<nav><a href="#projects" data-en="Projects">项目</a><button id="language">EN</button></nav>
 </header>
 <main>
 <section id="intro">
-<div><small class="location">TORONTO, CANADA</small>
-<h1>Hao Chen<em>.</em></h1>
-<div class="bio"><p data-en="I study mathematics and statistics at the University of Toronto.">我在多伦多大学学习数学与统计。</p>
-<p data-en="I build tools to read financial statements and explore how logic gates can form a computer.">我喜欢用代码研究两个问题：怎样读懂一家公司的现金流，以及怎样用逻辑门搭出一台计算机。</p></div>
+<div><small class="eyebrow">PROJECT INDEX</small>
+<h1><em>*</em>ST__HH</h1>
 <a class="cta" href="#projects"><span data-en="Explore projects">查看项目</span> ↓</a></div>
 <figure><canvas width="1300" height="780" role="img" aria-label="Mathematical landscape"></canvas><figcaption><span id="label" aria-live="polite">FIG. 01　/　GAUSSIAN RIDGES</span><button id="next" title="切换曲面 / Next surface">↻</button></figcaption></figure>
 </section>
-<section id="projects"><h2><span data-en="Projects">个人项目</span><small>01 — 02</small></h2>
+<section id="projects"><h2><span data-en="Projects">项目一览</span><small>01 — 02</small></h2>
 <div class="grid">
 <button class="card"><span class="row"><small>01 / LOGIC</small><span class="arrow">↗</span></span>
 <svg viewBox="0 0 220 160" fill="none" stroke="#387669" stroke-width="2" aria-hidden="true">
@@ -84,14 +76,11 @@ header{height:68px}nav{gap:17px;font-size:14px}#language{padding-left:14px}.bran
 <svg viewBox="0 0 220 160" stroke="#ae542d" fill="#edc09e" aria-hidden="true"><path d="M22 161v-34h20v34m11 0v-59h20v59m11 0v-44h20v44m11 0V78h20v83m11 0V56h20v105m11 0V73h20v88"/><path d="m4 114 59-36 31 12 62-62 31 13 33-25" stroke-width="2" fill="none"/><g fill="#fff6e8" stroke-width="2"><circle cx="63" cy="78" r="4"/><circle cx="94" cy="90" r="4"/><circle cx="156" cy="28" r="4"/><circle cx="187" cy="41" r="4"/></g></svg>
 <b>Cash Flow Screener</b><span data-en="Dividend research">现金流选股计算器</span></button>
 </div></section>
-<section id="about"><h2 data-en="About me">关于我</h2><div>
-<p data-en="I like starting with a question small enough to test by hand. Can I read all four outputs of an AND gate in a game? Does a company generate enough cash to cover its dividend?">做项目时，我喜欢先找一个能亲手验证的小问题。比如，能不能在游戏里读出一个与门的四组结果？一家公司的现金流够不够支付当年的股息？</p>
-<p data-en="This is where I keep track of those experiments and the tools that grow out of them.">这里记录我从这些问题出发做的实验和工具。</p></div></section>
 </main>
-<footer>© 2026 Hao Chen<a href="#top" data-en="Back to top ↑">回到顶部 ↑</a></footer>
+<footer>© 2026 *ST__HH<a href="#top" data-en="Back to top ↑">回到顶部 ↑</a></footer>
 <dialog aria-labelledby="project"><div class="row"><small data-en="IN PLANNING">规划中</small><button aria-label="Close / 关闭">×</button></div><h2 id="project"></h2>
-<p data-en="The first experiment will connect two switches to an AND gate in Oxygen Not Included and check all four input combinations. Later I plan to automate wiring and build an adder.">第一个实验是在《缺氧》里把两个开关接到一个与门，逐组切换输入并读回输出。验证四组结果后，再尝试自动布线和搭建加法器。</p>
-<p data-en="I plan to compare operating cash flow, capital spending and dividends across several years of A-share reports. The first version will separate dividend capacity from payment history and valuation.">计划把 A 股公司历年的经营现金流、资本开支和实际分红放在一起比较。首版会分别展示公司能否持续分红、过去是否愿意分红，以及当前估值。</p></dialog>
+<p data-en="The first experiment will connect two switches to an AND gate in Oxygen Not Included and check all four input combinations. Next steps include automated wiring and an adder.">第一个实验是在《缺氧》里把两个开关接到一个与门，逐组切换输入并读回输出。验证四组结果后，再尝试自动布线和搭建加法器。</p>
+<p data-en="This tool will compare operating cash flow, capital spending and dividends across several years of A-share reports. The first version will separate dividend capacity from payment history and valuation.">计划把 A 股公司历年的经营现金流、资本开支和实际分红放在一起比较。首版会分别展示公司能否持续分红、过去是否愿意分红，以及当前估值。</p></dialog>
 <script>
 const get = s => document.querySelector(s)
 const dialog = get('dialog')
